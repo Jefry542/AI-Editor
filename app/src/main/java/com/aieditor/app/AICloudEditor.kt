@@ -58,13 +58,13 @@ object AICloudEditor {
             }
             try {
                 BufferedOutputStream(connection.outputStream).use { out ->
-                    fun field(name: String, value: String) {
+                    val writeField: (String, String) -> Unit = { name, value ->
                         out.write("--$boundary\r\n".toByteArray())
                         out.write("Content-Disposition: form-data; name=\"$name\"\r\n\r\n".toByteArray())
                         out.write(value.toByteArray(Charsets.UTF_8))
                         out.write("\r\n".toByteArray())
                     }
-                    field("instruction", instruction)
+                    writeField("instruction", instruction)
                     out.write("--$boundary\r\n".toByteArray())
                     out.write("Content-Disposition: form-data; name=\"file\"; filename=\"video.mp4\"\r\n".toByteArray())
                     out.write("Content-Type: video/mp4\r\n\r\n".toByteArray())
