@@ -53,8 +53,8 @@ object AIEditPlanner {
         val wantsZoom = listOf("zoom", "acercamiento", "acercar", "zooms").any(text::contains)
         val wantsMusic = listOf("música", "musica", "canción", "cancion", "banda sonora", "soundtrack").any(text::contains)
         val wantsSlowMotion = listOf("cámara lenta", "camara lenta", "slow motion", "ralentiza", "ralentizado").any(text::contains)
-        val wantsVoice = listOf("voz en off", "narración", "narracion", "locución", "locucion", "voice over").any(text::contains)
-        val wantsBackgroundRemoval = listOf("quitar el fondo", "eliminar el fondo", "sin fondo", "remove background").any(text::contains)
+        val wantsVoice = listOf("voz en off", "voz ia", "voz artificial", "generar voz", "genera voz", "agrega voz", "añade voz", "narración", "narracion", "locución", "locucion", "voice over", "ai voice").any(text::contains)
+        val wantsBackgroundRemoval = listOf("quitar el fondo", "eliminar el fondo", "elimina el fondo", "remover el fondo", "remueve el fondo", "borrar el fondo", "sin fondo", "remove background", "background removal").any(text::contains)
         val wantsTransitions = listOf("transición", "transiciones", "transicion", "transitions").any(text::contains)
 
         val title = when {
