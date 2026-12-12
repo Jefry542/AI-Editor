@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+requests==2.32.3
+rembg[cpu]==2.0.67
+Pillow>=10.4.0,<12
+opencv-contrib-python-headless==4.10.0.84
