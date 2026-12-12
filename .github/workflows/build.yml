@@ -3,7 +3,7 @@ name: Build AI-Editor APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main", "master" ]
+    branches: ["main", "master"]
 
 jobs:
   build:
@@ -36,7 +36,18 @@ jobs:
       - name: Run tests and build APK
         run: gradle testDebugUnitTest assembleDebug --stacktrace --info
 
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Editor-test-reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: AI-Editor-debug-apk
