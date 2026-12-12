@@ -83,7 +83,7 @@ object AICloudEditor {
                 val start = json.optLong("start_ms", 0L).coerceAtLeast(0L)
                 val end = json.optLong("end_ms", 0L)
                 require(end > start) { "La IA devolvió un recorte no válido." }
-                AICloudEditResult(
+                return AICloudEditResult(
                     startMs = start,
                     endMs = end,
                     title = json.optString("title", "VIDEO EDITADO POR IA").take(80),
